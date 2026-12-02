@@ -1,8 +1,11 @@
 """Repo-level guards: the committed OpenAPI document matches the code, and the secret generator meets the app's rules."""
 import importlib.util
+import json
 import subprocess
 import sys
 from pathlib import Path
+
+from fastapi.testclient import TestClient
 
 from app.config import Settings
 
@@ -30,3 +33,15 @@ def test_caddyfile_exposes_only_the_two_paths_the_api_needs():
     text = (ROOT / "deploy" / "caddy" / "Caddyfile").read_text()
     assert "bind 127.0.0.1" in text and "path /json/2/* /my/invoices/*" in text
     assert 'respond "Forbidden" 403' in text
+
+
+def test_vercel_entrypoint_serves_fastapi_routes_without_rewriting_paths():
+    config = json.loads((ROOT / "apps" / "api" / "vercel.json").read_text())
+    assert "rewrites" not in config
+
+    spec = importlib.util.spec_from_file_location("vercel_entrypoint", ROOT / "apps" / "api" / "index.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    response = TestClient(module.app).get("/healthz")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}

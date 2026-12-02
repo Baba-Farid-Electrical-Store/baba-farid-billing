@@ -1,0 +1,19 @@
+# Gate in front of Odoo. Windows: save as C:\caddy\Caddyfile
+# Listens on localhost only; Tailscale Funnel forwards the internet to it.
+# Replace PASTE-TUNNEL-SECRET with the same value you put in Vercel as TUNNEL_SECRET.
+:8080 {
+	bind 127.0.0.1
+
+	# Only requests that carry the secret AND ask for one of the two paths the API needs get through.
+	@allowed {
+		header X-Tunnel-Secret "PASTE-TUNNEL-SECRET"
+		path /json/2/* /my/invoices/*
+	}
+	handle @allowed {
+		reverse_proxy 127.0.0.1:8069
+	}
+	# Everything else (Odoo login page, /web, database manager, scanners) gets a bare 403.
+	handle {
+		respond "Forbidden" 403
+	}
+}

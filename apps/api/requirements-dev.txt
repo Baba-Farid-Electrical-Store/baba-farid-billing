@@ -1,0 +1,4 @@
+-r requirements.txt
+uvicorn>=0.32,<1
+aiosqlite>=0.20
+pytest>=8

@@ -30,7 +30,7 @@ jobs:
         run: ruff check .
       - name: Tests (fails under 90% coverage; also checks migrations and docs/openapi.json)
         run: pytest --cov=app --cov-report=term-missing --cov-report=xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: api-coverage
           path: apps/api/coverage.xml

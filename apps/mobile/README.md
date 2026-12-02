@@ -6,8 +6,8 @@ Native extras over the web app: tokens in the Android Keystore (expo-secure-stor
 
 ## Run on your phone (development)
 ```powershell
-cd bf-mobile
-npm install
+cd apps/mobile
+npm ci
 npx expo start
 ```
 Install **Expo Go** from the Play Store, scan the QR code. On the sign-in screen enter your server address (`https://...`; the backend must be reachable from the phone, e.g. your Tailscale or Cloudflare Tunnel hostname).
@@ -18,7 +18,7 @@ npm install -g eas-cli
 eas login
 eas build -p android --profile preview     # gives a download link to an .apk to install on the shop phones
 ```
-`--profile production` builds an .aab for the Play Store. The app id is `com.babafarid.billing` (change it in `app.json` before the first store upload; it can't change later).
+`--profile production` builds an .aab for the Play Store. The Android package is `com.manpindersingh.babafaridbilling` (set in `app.json`; change it before the first Play Store upload, because it can't change later).
 
 ## Notes
 - HTTPS only: release builds block plain `http://` servers on purpose.

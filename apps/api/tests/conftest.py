@@ -5,10 +5,10 @@ from fastapi.testclient import TestClient
 
 from app.config import Settings
 from app.db import Database
+from app.gst import GstClient
 from app.main import create_app
 from app.models import User
 from app.security import hash_password
-from app.gst import GstClient
 from tests.fakes import FakeHavells, FakeOdoo
 
 PASSWORD = "correct-horse-battery"

@@ -9,8 +9,8 @@ from ..clients.havells import HavellsError
 from ..deps import CurrentUser, HavellsDep, OdooDep, SessionDep, SettingsDep
 from ..errors import AppError
 from ..hsn import common_hsn
+from ..schemas import HsnSuggestion, NewProduct, OdooProduct, ProductLookup, ProductPatch, Suggestion, clean_code
 from ..utils import from_odoo_price, gst_from_havells, to_odoo_price
-from ..schemas import CODE_RE, HsnSuggestion, NewProduct, OdooProduct, ProductLookup, ProductPatch, Suggestion, clean_code
 
 router = APIRouter(prefix="/products", tags=["products"])
 log = logging.getLogger("products")

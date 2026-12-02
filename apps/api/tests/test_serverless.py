@@ -11,7 +11,6 @@ from app.db import normalize_url
 from app.main import create_app
 from app.utils import client_ip
 from tests.conftest import PASSWORD, make_user
-from tests.fakes import FakeHavells, FakeOdoo
 
 PROD = dict(_env_file=None, app_env="production", serverless=True, jwt_secret="x" * 40, odoo_api_key="k",
             database_url="postgresql://u:p@ep-x-pooler.ap-south-1.aws.neon.tech/db?sslmode=require&channel_binding=require",

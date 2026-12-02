@@ -1,0 +1,32 @@
+name: Mobile build (manual)
+
+# Optional. Builds the Android app on Expo's servers. Needs a repository secret EXPO_TOKEN
+# (expo.dev -> Account settings -> Access tokens). Run it from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: EAS build profile (preview = installable .apk, production = Play Store .aab)
+        type: choice
+        options: [preview, production]
+        default: preview
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: apps/mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/mobile/package-lock.json }
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: eas build --platform android --profile ${{ inputs.profile }} --non-interactive --no-wait

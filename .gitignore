@@ -1,17 +1,42 @@
+# Secrets: never commit real values (use the .env.example files)
 .env
 .env.*
 !.env.example
+
+# Python
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Node
 node_modules/
 dist/
+coverage/
+*.tsbuildinfo
+
+# Expo / mobile
 .expo/
-.vercel/
 android/
 ios/
-data/
 *.apk
 *.aab
+
+# Vercel
+.vercel/
+
+# Local data and OS/editor noise
+data/
 *.db
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

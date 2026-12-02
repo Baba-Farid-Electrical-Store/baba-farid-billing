@@ -254,7 +254,8 @@ function Scanner({ onCode, onClose }: { onCode: (c: string) => void; onClose: ()
     let stream: MediaStream | undefined, stop = false;
     (async () => {
       try {
-        const BD = (window as any).BarcodeDetector;
+        // BarcodeDetector is not in the TypeScript DOM lib yet, so reach for it through a narrow cast.
+        const BD = (window as unknown as { BarcodeDetector?: new (o: { formats: string[] }) => { detect(v: HTMLVideoElement): Promise<{ rawValue: string }[]> } }).BarcodeDetector;
         if (!BD) throw new Error("Scanning isn't supported in this browser. Type the serial number instead.");
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
         v.current!.srcObject = stream; await v.current!.play();

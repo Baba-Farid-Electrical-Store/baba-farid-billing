@@ -1,4 +1,4 @@
-"""Admin commands:  python -m app.cli create-user NAME --role owner | reset-password NAME | list-users"""
+"""Admin commands:  python -m app.cli init-db | create-user NAME --role owner|staff | reset-password NAME | list-users"""
 import argparse
 import asyncio
 import getpass
@@ -24,11 +24,8 @@ def _ask_password() -> str:
 
 async def _run(args) -> None:
     db = Database(get_settings().database_url)  # run from your PC: DATABASE_URL points at Neon
-    await db.create_all()
     async with db.sessionmaker() as s:
-        if args.cmd == "init-db":
-            print("Tables are ready")
-        elif args.cmd == "list-users":
+        if args.cmd == "list-users":
             for u in (await s.execute(select(User).order_by(User.id))).scalars():
                 print(f"{u.id:>3}  {u.username:<20} {u.role:<6} {'active' if u.is_active else 'DISABLED'}")
         elif args.cmd == "create-user":
@@ -58,7 +55,14 @@ def main() -> None:
     r.add_argument("username")
     sub.add_parser("list-users")
     sub.add_parser("init-db")
-    asyncio.run(_run(p.parse_args()))
+    args = p.parse_args()
+    if args.cmd == "init-db":
+        from .migrate import upgrade
+
+        upgrade()  # same as `alembic upgrade head`; safe to repeat
+        print("Database schema is up to date")
+        return
+    asyncio.run(_run(args))
 
 
 if __name__ == "__main__":

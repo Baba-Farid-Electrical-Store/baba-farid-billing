@@ -41,7 +41,7 @@ winget install CaddyServer.Caddy
 mkdir C:\caddy
 python -c "import secrets;print(secrets.token_urlsafe(40))"     # this is your TUNNEL_SECRET
 ```
-Copy `deploy/Caddyfile` to `C:\caddy\Caddyfile` and replace `PASTE-TUNNEL-SECRET` with that value. Start it at boot (run PowerShell as Administrator):
+Copy `deploy/caddy/Caddyfile` (repo root) to `C:\caddy\Caddyfile` and replace `PASTE-TUNNEL-SECRET` with that value. Start it at boot (run PowerShell as Administrator):
 ```powershell
 schtasks /create /tn "OdooGate" /tr "caddy run --config C:\caddy\Caddyfile" /sc onstart /ru SYSTEM
 schtasks /run /tn "OdooGate"
@@ -60,11 +60,11 @@ neon.tech -> new project, region **AWS Asia Pacific (Mumbai)**. Copy the **poole
 
 ### 5. Create tables and users (from your PC, once)
 ```powershell
-cd baba-farid-api-vercel
+cd apps/api
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 $env:DATABASE_URL = "<Neon connection string>"
-python -m app.cli init-db
+python -m app.cli init-db          # applies the Alembic migrations (safe to repeat; also adopts a database created by an older version)
 python -m app.cli create-user owner --role owner
 python -m app.cli create-user counter --role staff
 ```
@@ -86,7 +86,7 @@ Switch on the PC. Odoo and the tunnel start by themselves. If the PC is off, the
 - Login lockout, sessions and idempotency live in Neon, so they work across serverless instances. Caches are per instance.
 - A daily Vercel Cron (`/internal/cleanup`, 03:00 IST) clears old tokens and login failures.
 - Rotate the Odoo API key, `TUNNEL_SECRET` (change it in both the Caddyfile and Vercel) and `JWT_SECRET` if a laptop or phone is lost.
-- Tested here with mocks (55 tests). Not yet run against real Vercel, Neon, Tailscale or Caddy. Follow the checks in steps 3 and 6, and tell me the first error you see.
+- The automated tests (123, ~95% coverage) use fakes and mock HTTP transports. They do not cover real Vercel, Neon, Tailscale, Caddy or a live Odoo, so follow the checks in steps 3 and 6 on first deploy and see `docs/deployment.md` and `docs/operations.md`.
 
 ## API
 | Method | Path | Who |
@@ -118,6 +118,6 @@ GSTINs are checked for format and check digit. The state comes from the first tw
 - Create one customer with a GSTIN: the state should appear on the Odoo contact (state names are matched against `res.country.state`).
 - Test `GET /customers/gst/<a real GSTIN>` once with your GST API key; if fields come back empty, send me one sample response and I'll adjust the parser.
 - `GET /invoices/{id}/pdf` uses Odoo's tokenised portal link, since API keys can't call `/report/pdf`. Test it on one posted invoice; if it fails, print from Odoo.
-- After the first confirmed invoice, check the bill number continues from 547.
+- After the first confirmed invoice, check that the bill number continues from the current Odoo sequence.
 - GST slabs default to 0/5/18/40. Edit `ALLOWED_GST_RATES` if you need others.
 - If a phone dies mid-request, an Idempotency-Key row can stay "pending" for up to 15 minutes; check recent invoices before retrying.

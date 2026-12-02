@@ -1,0 +1,27 @@
+name: Bug report
+description: Something is broken or gives a wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste API keys, passwords, tokens or customer details. Redact them."
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options: [API, Web app, Android app, Deployment / tunnel, Docs]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or `/readyz` output
+      render: text

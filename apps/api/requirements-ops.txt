@@ -1,0 +1,4 @@
+# Everything needed to run the API on a long-lived host (Docker / PC) and to run database migrations.
+-r requirements.txt
+uvicorn[standard]>=0.32,<1
+alembic>=1.14,<2

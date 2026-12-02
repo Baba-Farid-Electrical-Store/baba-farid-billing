@@ -2,8 +2,9 @@ import re
 from datetime import date
 from typing import Literal
 
-from .gst import normalize_gstin
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from .gst import normalize_gstin
 
 CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9\-./]{2,39}$")
 HSN_RE = re.compile(r"^\d{4,8}$")

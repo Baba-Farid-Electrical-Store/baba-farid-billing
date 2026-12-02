@@ -18,8 +18,8 @@ from .clients.havells import HavellsClient
 from .clients.odoo import OdooAuthError, OdooClient, OdooError, OdooUnavailable
 from .config import Settings, get_settings
 from .db import Database
-from .gst import GstClient
 from .errors import AppError
+from .gst import GstClient
 from .logging_conf import request_id_var, setup_logging
 from .models import IdempotencyKey, LoginFailure, RefreshToken, utcnow
 from .routers import auth, customers, health, internal, invoices, products, users

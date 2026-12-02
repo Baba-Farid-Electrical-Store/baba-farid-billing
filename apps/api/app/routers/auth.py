@@ -10,8 +10,7 @@ from ..deps import CurrentUser, SessionDep, SettingsDep
 from ..errors import AppError
 from ..models import RefreshToken, User, utcnow
 from ..schemas import LoginIn, PasswordChange, RefreshIn, TokenOut, UserOut
-from ..security import (DUMMY_HASH, create_access_token, hash_password, hash_token,
-                        new_refresh_token, verify_password)
+from ..security import DUMMY_HASH, create_access_token, hash_password, hash_token, new_refresh_token, verify_password
 from ..utils import client_ip
 
 router = APIRouter(prefix="/auth", tags=["auth"])

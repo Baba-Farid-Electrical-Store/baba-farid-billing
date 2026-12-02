@@ -36,7 +36,9 @@ export const getUser = () => tokens?.user ?? null;
 export const onAuth = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 function save(t: Tokens | null) {
   tokens = t;
-  try { t ? localStorage.setItem("bf_auth", JSON.stringify(t)) : localStorage.removeItem("bf_auth"); } catch { /* private mode */ }
+  try {
+    if (t) localStorage.setItem("bf_auth", JSON.stringify(t)); else localStorage.removeItem("bf_auth");
+  } catch { /* private mode */ }
   listeners.forEach((f) => f());
 }
 

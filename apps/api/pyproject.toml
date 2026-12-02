@@ -1,0 +1,43 @@
+[project]
+name = "baba-farid-billing-api"
+version = "1.0.0"
+description = "GST billing API for Odoo 19 Community (FastAPI)"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning:starlette.*"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+concurrency = ["thread", "greenlet"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = ["if __name__ == .__main__.:"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC"]
+ignore = [
+  "B008",   # FastAPI Depends() in defaults is the framework's idiom
+  "B904",   # AppError replaces the original on purpose; the cause is logged where it matters
+  "B905",   # zip() lengths are validated by the callers
+  "S105",   # 'bearer' token_type is not a secret
+  "E501",   # line length is advisory; the formatter-free codebase has a few long lines
+  "S101",   # assert is fine in tests
+  "UP017",  # keep timezone.utc spelling
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S311", "S603", "S404", "E741"]
+"migrations/*" = ["I001", "UP"]

@@ -2,3 +2,4 @@
 -r requirements.txt
 uvicorn[standard]>=0.32,<1
 alembic>=1.14,<2
+aiosqlite>=0.20

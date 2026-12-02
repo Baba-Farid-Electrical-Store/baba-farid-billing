@@ -1,3 +1,0 @@
-{ "name": "Baba Farid Billing", "short_name": "BF Billing", "start_url": "/", "display": "standalone",
-  "background_color": "#FAF7F2", "theme_color": "#FAF7F2",
-  "icons": [{ "src": "/logo.png", "sizes": "196x196", "type": "image/png", "purpose": "any" }] }
